@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238">
+  <title>From image patches to the shape of a character</title>
+  <defs>
+    <pattern id="grid" width="12" height="12" x="0" y="0" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0v12" stroke="#667c86" stroke-width="1" fill="none"/>
+    </pattern>
+    <pattern id="fine" width="6" height="6" patternTransform="rotate(40)" patternUnits="userSpaceOnUse">
+      <path d="M0 0v6" stroke="#ce8a67" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <path fill="#f3e8d7" d="M0 0h360v238H0z"/>
+  <circle cx="242" cy="115" r="91" fill="url(#fine)" opacity=".5"/>
+  <path d="M40 51h135v142H40z" fill="#b97355" opacity=".18"/>
+  <path d="M34 45h135v142H34z" stroke="#965137" stroke-width="1.6" fill="#fffaf0"/>
+  <path stroke="#b85c39" stroke-width="2" fill="none" d="M25 61V36h25m119 160h10v-25M25 171v25h25M153 36h26v24"/>
+  <path d="M49 161h99M49 171h69" stroke="#bd9278" stroke-width="3"/>
+  <path d="M110 68c-1-19-25-16-31 0l-2 8c-4 11-7 19-21 19l-3 6h18l-15 32c-6 16 12 22 24 13l9-7 1-7c-12 11-23 12-18 0l12-31h20l3-8H87l8-24c2-7 7-8 9-1l-1 6z" fill="#254556"/>
+  <path fill="url(#grid)" d="M42 49h120v102H42z" opacity=".4"/>
+  <path fill="#dc7146" fill-opacity=".12" stroke="#c4582d" stroke-width="2" d="M72 72h48v48H72z"/>
+  <path d="m120 72 92-12m-92 60 92 48" stroke="#a24d2e" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="252" cy="114" r="68" fill="#fffaf0" stroke="#24465a" stroke-width="2.5"/>
+  <path d="m299 162 7-6 35 32a8 8 0 0 1-12 12l-33-35z" fill="#24465a"/>
+  <path d="m305 165 25 25" stroke="#9db3b8" stroke-width="2"/>
+  <path d="M238 159h-22l14-39h-27l8-13c18-3 25-12 29-31l3-12h25l-14 40h38l-5 16h-37z" fill="#24465a"/>
+  <path d="M211 104h41l12-37m-40 92 14-46h50" stroke="#d56940" stroke-width="2.6" stroke-dasharray="5 3" fill="none"/>
+  <circle cx="252" cy="114" r="62" fill="url(#grid)" stroke="#94a3a7" opacity=".65"/>
+</svg>

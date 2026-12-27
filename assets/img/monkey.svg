@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238">
+  <title>A high-resolution image divided into local patches</title>
+  <defs>
+    <pattern id="lines" width="5" height="5" patternTransform="rotate(30)" patternUnits="userSpaceOnUse">
+      <path d="M0 0v5" stroke="#977f65" stroke-width="1.5" fill="none"/>
+    </pattern>
+    <clipPath id="frame"><path d="M48 31h264v176H48z"/></clipPath>
+    <path id="pine" d="M0 0q-2 15-12 25l7-2-10 16 6-2-9 13h15v12h6V50h15L9 37l6 2L5 23l7 2Q2 15 0 0"/>
+  </defs>
+  <path fill="#ebe5d9" d="M0 0h360v238H0z"/>
+  <path fill="url(#lines)" d="M27 45h297v167H27z"/>
+  <g clip-path="url(#frame)">
+    <path fill="#f9f0dc" d="M48 31h264v176H48z"/>
+    <circle cx="243" cy="86" r="33" fill="#cc6847"/>
+    <path d="m41 114 52-38 17 11 32-28 13 6 18-10 15 22 40 32 12-8 8 3 44-23 30 20v70H41z" fill="#c2cdc6"/>
+    <path d="m173 55 13 21-12-5-2 7-7-9-11 18-11-6-16 6 15-28 13 6z" fill="#fff9e8"/>
+    <path d="m34 108 38 4 27 9 21-3 33-21 18 4 68 40 8-7 34-13 31-26v74H44z" fill="#88a6a5"/>
+    <path d="m46 99 37 20 19-2 20 5 55 45 46-8 20-17 14-4 51-28 10 28v57H46z" fill="#517880"/>
+    <path d="m43 143 49 19 72 15 80-6 71-24v73H43z" fill="#f7e6cb"/>
+    <g stroke="#ba9075" stroke-width="1.6"><path d="M124 181h32m50 6h56m-77 10h59m-103 0h32m-16-8h38"/></g>
+    <path d="M40 152q55 4 74 27 29 23 88 29l109-23 16 3v32H40z" fill="#24495a"/>
+    <g fill="#24495a">
+      <use href="#pine" transform="translate(65 112) scale(1.1)"/>
+      <use href="#pine" transform="translate(90 135) scale(.77)"/>
+      <use href="#pine" transform="translate(120 160) scale(.55)"/>
+      <use href="#pine" transform="translate(295 133) scale(1.1)"/>
+      <use href="#pine" transform="translate(273 164) scale(.6)"/>
+    </g>
+    <path d="M63 69q6-4 12 0 6-7 14-7M86 52q6-4 11 0 4-6 11-6m-6 27q4-2 8 0 5-6 11-6" stroke="#24495a" stroke-width="2" fill="none"/>
+    <path d="M48 119h264M136 31v176M224 31v176" stroke="#fcfaf5" stroke-width="4"/>
+  </g>
+  <path d="M48 31h264v176H48z" fill="none" stroke="#365662" stroke-width="1.5"/>
+  <path d="M41 62V24h38M280 24h39v38M41 176v38h38m201 0h39v-38" stroke="#b85736" stroke-width="2.5" fill="none"/>
+</svg>

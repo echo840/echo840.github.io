@@ -1,50 +1,23 @@
-# GitHub Pages Personal Homepage
+# Zhang Li
 
-This repository is a simple static personal homepage for GitHub Pages.
+[Academic homepage](https://echo840.github.io/) · [中文主页](https://echo840.github.io/?lang=zh) · [Google Scholar](https://scholar.google.com/citations?user=8TGkMdgAAAAJ&hl=en)
 
-## Files
+A static academic homepage published from the root of `main` on GitHub Pages. The English page, news archive, research links and BibTeX downloads work without JavaScript.
 
-- `index.html`: homepage entry file
-- `assets/css/style.css`: page styles
-- `assets/img/avatar.svg`: temporary avatar placeholder
-- `jianli.md`: CV/resume placeholder
+## Preview locally
 
-## Publish
+Run the following command from the repository root, then open [the local homepage](http://127.0.0.1:8000/).
 
-1. Create a GitHub repository named:
+```sh
+python3 -m http.server 8000 --bind 127.0.0.1
+```
 
-   ```text
-   your-github-username.github.io
-   ```
+## Update the site
 
-2. Put these files in the repository root.
+- Edit the content in [index.html](index.html). Short translations use `data-zh`. Longer passages have an English and a Chinese version.
+- Add new announcements to the top of `#news`. Move earlier items into the list under `details.archive` to keep three recent items visible.
+- For each selected paper, add an `article` in `#publications` with a unique ID, its illustration in [assets/img](assets/img/) and its BibTeX entry in [assets/bib](assets/bib/).
+- The photo is [citations.jpeg](citations.jpeg). The social preview is [preview.jpg](assets/img/preview.jpg).
+- [style.css](assets/css/style.css) controls the layout. [site.js](assets/js/site.js) handles language selection, navigation and the citation dialog.
 
-3. Push to the `main` branch.
-
-4. In GitHub, open:
-
-   ```text
-   Settings -> Pages
-   ```
-
-5. Set the source to:
-
-   ```text
-   Deploy from a branch
-   ```
-
-   Then choose:
-
-   ```text
-   main / root
-   ```
-
-6. Your site will be available at:
-
-   ```text
-   https://your-github-username.github.io/
-   ```
-
-## Edit
-
-Replace the placeholder name, email, affiliation, links, publications, and avatar in `index.html`.
+Newsreader and DM Sans are self-hosted under the [SIL Open Font License](assets/fonts/). The archived GitHub star badges are provided by Shields.io.

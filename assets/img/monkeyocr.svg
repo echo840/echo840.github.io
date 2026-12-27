@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 238">
+  <title>Document layout, content recognition and reading order</title>
+  <defs>
+    <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#838271"/>
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#2c4e5e"/></marker>
+  </defs>
+  <path fill="#e7e9dd" d="M0 0h360v238H0z"/>
+  <circle cx="128" cy="118" r="111" fill="url(#dots)" opacity=".38"/>
+  <path d="M53 37h138v176H53z" fill="#354f5d" opacity=".12"/>
+  <path d="M47 31h138v176H47z" stroke="#24465a" stroke-width="1.6" fill="#fffdf7"/>
+  <g fill="none" stroke-width="1.6">
+    <path d="M60 45h111v22H60z" stroke="#ba532c" fill="#edbfa6" fill-opacity=".25"/>
+    <path d="M60 76h49v55H60zm57 0h54v116h-54z" stroke="#6a8986" fill="#749891" fill-opacity=".14"/>
+    <path d="M60 140h49v52H60z" stroke="#b58040" fill="#f6ebc6"/>
+  </g>
+  <path d="M68 53h75" stroke="#a34d2f" stroke-width="4"/>
+  <path d="M68 60h45" stroke="#c47251" stroke-width="2.5"/>
+  <path d="M67 84h35m-35 7h31m-31 7h35m-35 7h35m-35 7h29m-29 7h15M124 84h40m-40 7h32m-32 7h40m-40 7h40m-40 7h36m-36 7h38m-38 7h27m-27 14h40m-40 7h32m-32 7h40m-40 7h40m-40 7h36m-36 7h38m-38 7h27" stroke="#58727a" stroke-width="2.8"/>
+  <path d="M66 183h37M69 180v-15h6v15zm11 0v-25h6v25zm11 0v-19h6v19z" fill="#cf9048" stroke="#a36c2f"/>
+  <g fill="none" stroke-width="1.7" stroke-dasharray="4 4">
+    <path d="M174 56h71" stroke="#bc552e"/><path d="M172 105h30l22 14h21" stroke="#44766f"/><path d="M110 166h94l20 16h21" stroke="#b58040"/>
+  </g>
+  <path d="M237 37h79v39h-79zM237 100h79v39h-79zM237 163h79v39h-79z" fill="#fffdf7" stroke="#2c4e5e" stroke-width="1.6"/>
+  <path d="M250 51h46m-46 10h32" stroke="#b55230" stroke-width="4"/>
+  <path d="M250 110h53m-53 6h53m-53 6h40m-40 6h47" stroke="#58727a" stroke-width="2.8"/>
+  <path d="M253 192v-12h9v12zm17 0v-20h9v20zm17 0v-15h9v15z" fill="#cf9048"/>
+  <path d="M277 80v15m0 48v15" stroke="#2c4e5e" stroke-width="2" marker-mid="url(#arrow)" marker-end="url(#arrow)"/>
+</svg>
