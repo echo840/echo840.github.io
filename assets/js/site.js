@@ -1,8 +1,7 @@
 const chinese = new URLSearchParams(location.search).get("lang") === "zh";
 const language = document.querySelector(".language");
 const nav = document.getElementById("navigation");
-const menu = document.querySelector(".menu");
-const links = [...nav.querySelectorAll("a")];
+const links = [...nav.querySelectorAll('a[href^="#"]')];
 const sections = links.map(link => document.querySelector(link.hash));
 
 if (chinese) {
@@ -15,43 +14,17 @@ if (chinese) {
     const [year, month, day] = time.dateTime.split("-").map(Number);
     time.textContent = year + "年" + month + "月" + (day ? day + "日" : "");
   }
-  language.querySelector("span").textContent = "English";
+  language.textContent = "English";
   language.lang = language.hreflang = "en";
   nav.setAttribute("aria-label", "主导航");
-  menu.setAttribute("aria-label", "菜单");
   document.querySelector(".dismiss").setAttribute("aria-label", "关闭");
 }
-language.hidden = menu.hidden = false;
-menu.closest(".bar").classList.add("enabled");
-
-function toggleMenu(open) {
-  menu.setAttribute("aria-expanded", String(open));
-  nav.classList.toggle("open", open);
-}
-
-menu.addEventListener("click", () => {
-  const open = !nav.classList.contains("open");
-  toggleMenu(open);
-  if (open) links[0].focus({ preventScroll: true });
-});
-document.addEventListener("click", event => {
-  if (!menu.contains(event.target)) toggleMenu(false);
-});
-document.addEventListener("keydown", event => {
-  if (event.key === "Escape" && nav.classList.contains("open")) {
-    toggleMenu(false);
-    menu.focus();
-  }
-});
-document.addEventListener("focusin", event => {
-  if (!nav.contains(event.target) && !menu.contains(event.target)) toggleMenu(false);
-});
-matchMedia("(max-width: 800px)").addEventListener("change", () => toggleMenu(false));
+language.hidden = false;
 
 // Keep the language link on the same part of the page, even after manual scrolling.
 let current;
 function trackSection() {
-  const header = document.querySelector(".masthead").offsetHeight;
+  const header = document.querySelector("header").offsetHeight;
   const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
   let index = 0;
   sections.forEach((section, i) => {

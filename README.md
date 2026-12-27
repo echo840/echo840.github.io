@@ -16,8 +16,9 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 - Edit the content in [index.html](index.html). Short translations use `data-zh`. Longer passages have an English and a Chinese version.
 - Add new announcements to the top of `#news`. Move earlier items into the list under `details.archive` to keep three recent items visible.
-- For each selected paper, add an `article` in `#publications` with a unique ID, its illustration in [assets/img](assets/img/) and its BibTeX entry in [assets/bib](assets/bib/).
-- The photo is [citations.jpeg](citations.jpeg). The social preview is [preview.jpg](assets/img/preview.jpg).
+- Edit education and internships in `#experience` and honors in `#awards`. Both lists are visible directly below the introduction.
+- For each selected paper, add an `article` in `#publications` with a unique ID and its BibTeX entry in [assets/bib](assets/bib/).
+- The page and its social preview use the same [portrait](citations.jpeg).
 - [style.css](assets/css/style.css) controls the layout. [site.js](assets/js/site.js) handles language selection, navigation and the citation dialog.
 
-Newsreader and DM Sans are self-hosted under the [SIL Open Font License](assets/fonts/). The archived GitHub star badges are provided by Shields.io.
+The page uses system fonts and plain text links.
