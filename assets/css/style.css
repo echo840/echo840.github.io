@@ -112,9 +112,33 @@ summary { width: fit-content; color: var(--link); cursor: pointer; font-size: 14
 .archive[open] summary { margin-bottom: 6px; }
 .archive[open] .more, .archive:not([open]) .less { display: none; }
 
-.section-heading a { display: inline-block; margin-top: 8px; font-size: 14px; }
-.publication + .publication { margin-top: 23px; }
+#publications { display: block; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.section-heading h2 { margin: 0; }
+.section-heading a { font-size: 14px; }
+.publication {
+  display: grid;
+  grid-template-columns: 26% minmax(0, 1fr);
+  column-gap: clamp(18px, 2.5vw, 26px);
+}
+.publication + .publication { margin-top: 28px; }
+.publication h3 { text-wrap: pretty; }
 .publication h3 a { color: var(--ink); }
+.paper-figure {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 5;
+  align-self: center;
+  cursor: zoom-in;
+}
+.paper-figure img, .figure-content img { display: block; width: 100%; height: auto; }
+.paper-figure:hover { outline: 1px solid var(--rule); outline-offset: 4px; }
 .authors { margin-top: 4px; }
 .venue { font-size: 14px; margin-top: 3px; }
 .resources { gap: 0 16px; margin-top: 3px; font-size: 14px; }
@@ -152,6 +176,28 @@ pre {
 .copy { color: white; background: var(--link); border-radius: 3px; padding: 8px 12px; }
 .copy:disabled { background: var(--muted); }
 
+#figure-viewer { width: min(1280px, 95vw); max-width: none; padding: 12px 18px 18px; }
+#figure-viewer h2 { margin: 0; font-size: 16px; }
+#figure-viewer a { margin-left: auto; font-size: 14px; }
+.figure-content {
+  margin-top: 12px;
+  max-height: calc(90vh - 80px);
+  max-height: calc(90dvh - 80px);
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.figure-zoom { display: block; width: 100%; cursor: zoom-in; }
+.figure-zoom:focus-visible { outline-offset: -2px; }
+.figure-zoom[aria-pressed="false"] img {
+  width: auto;
+  max-width: 100%;
+  margin: auto;
+  max-height: calc(90vh - 80px);
+  max-height: calc(90dvh - 80px);
+}
+.figure-zoom[aria-pressed="true"] { width: min(300%, 2048px); cursor: zoom-out; }
+html:has(#figure-viewer[open]) { overflow: hidden; }
+
 @media (max-width: 920px) {
   :root { --rail: 142px; }
   nav { gap: 23px; }
@@ -162,8 +208,6 @@ pre {
 @media (max-width: 800px) {
   section + section { display: block; padding: 21px 0; }
   h2 { margin-bottom: 13px; }
-  .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
-  .section-heading a { margin-top: 0; }
 }
 @media (max-width: 680px) {
   :root { --nav: 47px; }
@@ -190,7 +234,16 @@ pre {
   .news-list li { display: block; }
   .news-list time { display: block; font-size: 13px; margin-bottom: 2px; }
   .news-list { gap: 12px; }
+  .section-heading { margin-bottom: 13px; }
   .section-heading a { font-size: 13px; }
+  .publication { display: block; }
+  .publication + .publication { margin-top: 22px; }
+  .paper-figure { max-width: 420px; margin: 12px auto; }
+  #figure-viewer { width: calc(100vw - 8px); padding: 6px; }
+  #figure-viewer form { gap: 8px; }
+  #figure-viewer h2 { font-size: 14px; }
+  #figure-viewer a { font-size: 13px; white-space: nowrap; }
+  .figure-content { margin-top: 6px; }
   h3 { font-size: 16px; }
   .resources a { min-height: 32px; }
   footer { align-items: flex-start; font-size: 13px; }

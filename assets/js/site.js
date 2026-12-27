@@ -17,7 +17,8 @@ if (chinese) {
   language.textContent = "English";
   language.lang = language.hreflang = "en";
   nav.setAttribute("aria-label", "主导航");
-  document.querySelector(".dismiss").setAttribute("aria-label", "关闭");
+  for (const button of document.querySelectorAll(".dismiss")) button.setAttribute("aria-label", "关闭");
+  for (const image of document.querySelectorAll("[data-alt-zh]")) image.alt = image.dataset.altZh;
 }
 language.hidden = false;
 
@@ -95,9 +96,55 @@ copy.addEventListener("click", async () => {
     copy.textContent = chinese ? "已选中，请手动复制" : "Selected for manual copy";
   }
 });
-dialog.addEventListener("click", event => {
-  if (event.target !== dialog) return;
-  const rect = dialog.getBoundingClientRect();
-  if (event.clientX < rect.left || event.clientX > rect.right ||
-      event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-});
+
+// Leave the full-size image link usable without JavaScript, including on file://.
+const viewer = document.getElementById("figure-viewer");
+const figureContent = viewer.querySelector(".figure-content");
+const zoom = viewer.querySelector(".figure-zoom");
+if (viewer.showModal) {
+  for (const link of document.querySelectorAll(".paper-figure")) {
+    const { paper, figure } = link.dataset;
+    const title = paper + (chinese ? " · 图 " : " · Figure ") + figure;
+    link.setAttribute("aria-haspopup", "dialog");
+    link.title = chinese ? "放大查看" + title : "Enlarge " + title;
+    link.addEventListener("click", event => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      viewer.querySelector("h2").textContent = title;
+      viewer.querySelector("a").href = link.href;
+      // Keep the preview visible until the lossless figure has loaded.
+      const preview = link.querySelector("img").cloneNode();
+      preview.loading = "eager";
+      zoom.setAttribute("aria-pressed", "false");
+      zoom.setAttribute("aria-label", (chinese ? "放大图片，" : "Zoom, ") + preview.alt);
+      zoom.replaceChildren(preview);
+      viewer.showModal();
+      const full = new Image();
+      full.alt = preview.alt;
+      full.onload = () => preview.replaceWith(full);
+      full.src = link.href;
+    });
+  }
+  // Zoom around the selected point and allow native scrolling in both directions.
+  zoom.addEventListener("click", event => {
+    const enlarge = zoom.getAttribute("aria-pressed") === "false";
+    const rect = zoom.querySelector("img").getBoundingClientRect();
+    const x = event.detail ? (event.clientX - rect.left) / rect.width : 0.5;
+    const y = event.detail ? (event.clientY - rect.top) / rect.height : 0.5;
+    zoom.setAttribute("aria-pressed", String(enlarge));
+    if (enlarge) {
+      figureContent.scrollLeft = zoom.offsetWidth * x - figureContent.clientWidth / 2;
+      figureContent.scrollTop = zoom.offsetHeight * y - figureContent.clientHeight / 2;
+    }
+  });
+  viewer.addEventListener("close", () => zoom.replaceChildren());
+}
+
+for (const modal of document.querySelectorAll("dialog")) {
+  modal.addEventListener("click", event => {
+    if (event.target !== modal) return;
+    const rect = modal.getBoundingClientRect();
+    if (event.clientX < rect.left || event.clientX > rect.right ||
+        event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+  });
+}
